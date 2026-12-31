@@ -1,0 +1,94 @@
+{
+  "source": "Orbitomo CAR Weave Free 1.2.0 · Guide r3",
+  "synthetic": true,
+  "archiveSHA256": {
+    "two-desks-practice.zip": "9a0753d977417d1383b697e04736ea8ef8eacc61d2e1014bcdbb7c2b03553231",
+    "CAR-Weave-Free-1.2.0-r3.zip": "d1a715c56a0b3fe6acd8a70a1cba3a1f7ebd08f3658e5f11c1974a5a8a4a5d26"
+  },
+  "cases": [
+    {
+      "recipient": "east",
+      "retained": [
+        1,
+        3
+      ],
+      "correction": "east.zip",
+      "entries": [
+        2,
+        4
+      ],
+      "zipBytes": 544,
+      "carBytes": 318,
+      "duplicate": [],
+      "missing": [],
+      "expected": "FITS",
+      "exit": 0
+    },
+    {
+      "recipient": "east",
+      "retained": [
+        1,
+        3
+      ],
+      "correction": "west.zip",
+      "entries": [
+        3,
+        4
+      ],
+      "zipBytes": 544,
+      "carBytes": 318,
+      "duplicate": [
+        3
+      ],
+      "missing": [
+        2
+      ],
+      "expected": "DIFFERENT",
+      "exit": 1
+    },
+    {
+      "recipient": "west",
+      "retained": [
+        1,
+        2
+      ],
+      "correction": "east.zip",
+      "entries": [
+        2,
+        4
+      ],
+      "zipBytes": 544,
+      "carBytes": 318,
+      "duplicate": [
+        2
+      ],
+      "missing": [
+        3
+      ],
+      "expected": "DIFFERENT",
+      "exit": 1
+    },
+    {
+      "recipient": "west",
+      "retained": [
+        1,
+        2
+      ],
+      "correction": "west.zip",
+      "entries": [
+        3,
+        4
+      ],
+      "zipBytes": 544,
+      "carBytes": 318,
+      "duplicate": [],
+      "missing": [],
+      "expected": "FITS",
+      "exit": 0
+    }
+  ],
+  "fullSet": {
+    "expected": "MATCH",
+    "exit": 0
+  }
+}
