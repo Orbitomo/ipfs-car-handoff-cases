@@ -11,6 +11,26 @@ The four CARv1 parts are 159 bytes each. Both corrections contain 318 bytes of C
 | East | 1, 3 | FITS · adds 2 and 4 | DIFFERENT · repeats 3, misses 2 |
 | West | 1, 2 | DIFFERENT · repeats 2, misses 3 | FITS · adds 3 and 4 |
 
+## Test the swap from a clone
+
+From the current repository root, run this with Python 3.9 or later. On Windows use `py -3` in place of `python3`.
+
+```sh
+python3 handoff.py
+```
+
+The [exercise](handoff.py) reads the included, unchanged practice ZIP into memory. It checks the four CAR byte sequences against the delivery list, reads both replies and identifies the contents of each ZIP by its bytes. Swap the packages and each team gets a repeat. Run `python3 handoff.py --json` for the exact duplicate and missing part numbers. This exercise accepts only the published examples.
+
+**Use the actual receiver.** Save [CAR Weave Free 1.2.0-r3](https://github.com/Orbitomo/ipfs-car-handoff-cases/releases/download/v1.2.0-r3/CAR-Weave-Free-1.2.0-r3.zip) beside `handoff.py`. Leave it zipped. With Node.js 24 installed, run the following command.
+
+```sh
+python3 handoff.py --receiver CAR-Weave-Free-1.2.0-r3.zip
+```
+
+This opt-in step checks both ZIP fingerprints against the release, unpacks them in a temporary folder and runs the free receiver locally. It expects two fits, two specific rejections and one complete delivery. A missing file or a different error fails the run. There is no automatic download. Trust the source before running the code.
+
+The original release tag contains the result sheet. The Python exercise is on the current branch. Browser users can [compare both deliveries](https://orbitomo-fieldwork.pages.dev/car-weave/check-zip#two-desks) without either runtime.
+
 ## Reproduce it with no account, wallet or network access
 
 Save both downloads above. Check their hashes against [SHA256SUMS.txt](https://github.com/Orbitomo/ipfs-car-handoff-cases/releases/download/v1.2.0-r3/SHA256SUMS.txt). Extract the checker and the practice archive into separate folders. Leave the two small ZIPs inside the practice folder closed.
